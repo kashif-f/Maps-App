@@ -1,0 +1,7 @@
+.map-container{
+  width: 100vw!important;
+  height: 100vh!important;
+  position: relative;
+}
+
+mat-drawer:focus { outline: none; }

@@ -1,0 +1,54 @@
+<mat-toolbar fixedInViewport class="noprint flex flex-row flex-auto items-center justify-between" color="primary">
+  <a *ngIf="!(isHandset$ | async)" class="title noprint" routerLink="/public">Research Project</a>
+  <a *ngIf="(isHandset$ | async)" class="title noprint" routerLink="/public">RWP</a>
+  <div class="flex flex-row items-center justify-end gap-4 py-5" *ngIf="!(isHandset$ | async)">
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/home">
+      <span>Home</span>
+    </a>
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/about">
+      <span>About Us</span>
+    </a>
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/blog">
+      <span>Blog</span>
+    </a>
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/interactive-map">
+      <span>Interactive Map</span>
+    </a>
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/contact">
+      <span>Contact Us</span>
+    </a>
+    <a class="flex-auto p-1" routerLinkActive="border-b-2" routerLink="/public/faq">
+      <span>FAQs</span>
+    </a>
+  </div>
+  <button *ngIf="(isHandset$ | async)" mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item routerLink="/">
+      About Us
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/">
+      Blog
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/interactive-map">
+      Interactive Map
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/">
+      Contact Us
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item routerLink="/">
+      FAQs
+    </button>
+  </mat-menu>
+</mat-toolbar>
+<!-- Content -->
+<div class="flex flex-col flex-auto  min-w-0 w-full">
+  <!-- *ngIf="true" hack is required here for router-outlet to work correctly.
+     Otherwise, layout changes won't be registered and the view won't be updated! -->
+  <router-outlet *ngIf="true"></router-outlet>
+</div>

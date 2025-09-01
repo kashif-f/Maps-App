@@ -1,0 +1,10 @@
+@use '../../../node_modules/@angular/material' as mat
+
+@include mat.core()
+
+$admin-primary: mat.define-palette(mat.$blue-palette, 800,200,900)
+$admin-accent: mat.define-palette(mat.$brown-palette, 700, 300, 900)
+
+$admin-theme: mat.define-light-theme(( color: (   primary: $admin-primary,   accent: $admin-accent, )))
+
+@include mat.all-component-themes($admin-theme)
